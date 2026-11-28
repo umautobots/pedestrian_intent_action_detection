@@ -13,7 +13,18 @@ __DATASET_NAME__ = {
 def make_dataloader(cfg, split='train', distributed=False, logger=None):
     is_train = split == 'train'
     if split == 'test':
-        batch_size = cfg.TEST.BATCH_SIZE
+        if cfg.STYLE == 'PIE' and cfg.MODEL.TYPE == 'rnn' and cfg.TEST.BATCH_SIZE != 1:
+            msg = (
+                "TEST.BATCH_SIZE={} is incompatible with variable-length test tracks "
+                "for STYLE='PIE' and MODEL.TYPE='rnn'; using batch_size=1."
+            ).format(cfg.TEST.BATCH_SIZE)
+            if hasattr(logger, 'warning'):
+                logger.warning(msg)
+            else:
+                print(msg)
+            batch_size = 1
+        else:
+            batch_size = cfg.TEST.BATCH_SIZE
     else:
         batch_size = cfg.SOLVER.BATCH_SIZE
     dataloader_params ={

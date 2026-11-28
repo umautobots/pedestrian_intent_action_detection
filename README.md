@@ -60,7 +60,7 @@ python tools/train.py \
     SOLVER.CENTER_STEP 800.0 \
     SOLVER.STEPS_LO_TO_HI 200.0 \
     SOLVER.MAX_ITERS 15000 \
-    TEST.BATCH_SIZE 128 \
+    TEST.BATCH_SIZE 1 \
     SOLVER.SCHEDULER none \
     DATASET.BALANCE False
 ```
@@ -93,6 +93,6 @@ python tools/test.py \
     CKPT_DIR saved_models/all_relation_original_PIE.pth
     MODEL.TASK action_intent_single \
     MODEL.WITH_TRAFFIC True \
-    TEST.BATCH_SIZE 128 \
+    TEST.BATCH_SIZE 1 \
     DATASET.BALANCE False
 ```
